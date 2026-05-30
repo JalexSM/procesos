@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Velas Aromáticas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Blanche Lumière</h1>
+  <p>Ilumina tu espacio con nuestras fragancias</p>
+  <img src="Logo V1.png" alt="Logo" class="logo">
+</header>
+
+<nav>
+  <a href="Inicio.html">Inicio</a>
+  <a href="empresa.html">Productos</a>
+  <a href="https://www.instagram.com/blanche.lumire/" target="_blank">
+  Contacto
+</a>
+</nav>
+
+<section class="container">
+
+  <!-- PRODUCTO 1 -->
+  <div class="producto">
+    <img src="IMG_9959.jpg.jpeg" alt="Vela Lavanda">
+    <h3>Vela de Lavanda</h3>
+    <p>Relajante aroma natural</p>
+    <p><strong>Q50</strong></p>
+    <button onclick="agregarCarrito('Vela de Lavanda',50)">Comprar</button>
+  </div>
+
+  <!-- PRODUCTO 2 -->
+  <div class="producto">
+    <img src="IMG_9965.jpg.jpeg" alt="Vela Menta">
+    <h3>Vela de Menta</h3>
+    <p>Aroma Calmante</p>
+    <p><strong>Q45</strong></p>
+    <button onclick="agregarCarrito('Vela de Menta',45)">Comprar</button>
+  </div>
+
+  <!-- PRODUCTO 3 -->
+  <div class="producto">
+    <img src="IMG_9978.jpg.jpeg" alt="Vela Canela">
+    <h3>Vela de Canela</h3>
+    <p>Aroma cálido y especiado</p>
+    <p><strong>Q55</strong></p>
+    <button onclick="agregarCarrito('Vela de Canela',55)">Comprar</button>
+  </div>
+
+  <!-- PRODUCTO 4 -->
+  <div class="producto">
+    <img src="IMG_9990.jpg.jpeg" alt="Vela  Manzanilla y miel">
+    <h3>Vela de Manzanilla y miel</h3>
+    <p>Fragancia floral</p>
+    <p><strong>Q60</strong></p>
+    <button onclick="agregarCarrito('Vela de Manzanilla y miel',60)">Comprar</button>
+  </div>
+
+  <!-- PRODUCTO 5 -->
+  <div class="producto">
+    <img src="IMG_9985.jpg.jpeg" alt="Vela Eucalipto">
+    <h3>Vela de Eucalipto</h3>
+    <p>Aroma relajante</p>
+    <p><strong>Q48</strong></p>
+    <button onclick="agregarCarrito('Vela de Eucalipto',48)">Comprar</button>
+  </div>
+
+  <!-- PRODUCTO 6 -->
+  <div class="producto">
+    <img src="IMG_9970.jpg.jpeg" alt="Vela Café">
+    <h3>Vela de Café</h3>
+    <p>Aroma intenso</p>
+    <p><strong>Q52</strong></p>
+    <button onclick="agregarCarrito('Vela de Café',52)">Comprar</button>
+  </div>
+
+</section>
+
+
+<div class="carrito">
+    </section>
+
+<div class="carrito">
+  <h2>🛒 Carrito</h2>
+  <div id="listaCarrito"></div>
+  <p class="total">Total: Q<span id="total">0</span></p>
+  <button onclick="vaciarCarrito()">Vaciar carrito</button>
+  <button onclick="confirmarCompra()">Confirmar compra</button>
+    <p id="mensajeCompra"></p>
+    
+</div>
+
+<footer>
+  <p>© 2026 Blanche Lumière, S.A. - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  let carrito = [];
+
+  function agregarCarrito(nombre, precio) {
+    carrito.push({nombre, precio});
+    mostrarCarrito();
+  }
+
+  function mostrarCarrito() {
+    const lista = document.getElementById('listaCarrito');
+    const totalElemento = document.getElementById('total');
+    lista.innerHTML = '';
+
+    let total = 0;
+
+    carrito.forEach((item, index) => {
+      total += item.precio;
+      lista.innerHTML += `
+        <div class="item">
+          ${item.nombre} - Q${item.precio}
+          <button onclick="eliminarItem(${index})">X</button>
+        </div>
+      `;
+    });
+
+    totalElemento.textContent = total;
+  }
+
+  function eliminarItem(index) {
+    carrito.splice(index, 1);
+    mostrarCarrito();
+  }
+
+  function vaciarCarrito() {
+    carrito = [];
+    mostrarCarrito();
+  }
+
+function confirmarCompra() {
+  const mensaje = document.getElementById('mensajeCompra');
+
+   if (carrito.length === 0) {
+    mensaje.textContent = "⚠️ El carrito está vacío";
+    mensaje.style.color = "red";
+
+    // Desaparece después de 5 segundos
+    setTimeout(() => {
+      mensaje.textContent = "";
+    }, 5000);
+
+    return;
+  }
+
+  mensaje.textContent = "✅ Compra realizada con éxito";
+  mensaje.style.color = "green";
+
+  carrito = [];
+  mostrarCarrito();
+
+      setTimeout(() => {
+      mensaje.textContent = "";
+    }, 5000);
+}
+
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #fdf6f0;
+}
+
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px; /* separa letras */
+  font-weight: 600;
+}
+
+header {
+  background-color: #F6F1E9;
+  color: #0d1b2a;
+  padding: 30px;
+  text-align: center;
+}
+.logo {
+  position: absolute;
+  top: 2px;
+  left: 20px;
+  width: 300px;
+}
+
+nav {
+  background-color: #c9a466;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  display: grid;
+  margin-right: 320px;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.producto {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.producto img {
+  width: 75%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+button {
+  background-color: #c9a466;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #6e472d;
+}
+
+.carrito {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.item {
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
+
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+footer {
+  background-color: #c9a466;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
